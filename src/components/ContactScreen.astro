@@ -4,10 +4,9 @@ const { data } = Astro.props;
 
 const hoursLines = String(data.hours ?? "").split("\n");
 const telHref = "tel:" + String(data.phone ?? "").replace(/[^0-9+]/g, "");
-const year = new Date().getFullYear();
 ---
 
-<section class="screen screen-contact" id="contact" aria-label="Contacto">
+<section class="screen screen-contact" id="contact" aria-label={data.kicker || "Contacto"}>
   <div class="wrap contact-grid">
     <div class="qr-card" data-anim>
       <p class="qr-title">{data.qrTitle}</p>
@@ -19,13 +18,20 @@ const year = new Date().getFullYear();
         loading="lazy"
         decoding="async"
       />
-      <p class="qr-sub">{data.website}</p>
+      {data.website && data.website.trim() && <p class="qr-sub">{data.website}</p>}
     </div>
 
     <div class="contact-info" data-anim>
-      <p class="kicker">{data.kicker}</p>
+      {data.kicker && <p class="kicker">{data.kicker}</p>}
 
-      <a class="phone" href={telHref}>{data.phone}</a>
+      <a class="phone" href={telHref}>
+        <svg class="phone-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"
+          ></path>
+        </svg>
+        <span>{data.phone}</span>
+      </a>
 
       <p class="hours">
         {hoursLines.map((line, i) => (
@@ -40,5 +46,5 @@ const year = new Date().getFullYear();
     </div>
   </div>
 
-  <p class="legal">© {year} {data.legal}</p>
+  {data.legal && <p class="legal">{data.legal}</p>}
 </section>

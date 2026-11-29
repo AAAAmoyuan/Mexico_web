@@ -9,12 +9,16 @@ const bullets = String(screen.bullets ?? "").split("\n").filter(Boolean);
 const eager = index === 0;
 ---
 
-<section class="screen screen-product" id={`screen-${index + 1}`}>
+<section
+  class="screen screen-product"
+  id={`screen-${index + 1}`}
+  aria-label={screen.kicker || String(screen.title ?? "").replace(/\n/g, " ")}
+>
   <div class={`wrap grid${reverse ? " grid-reverse" : ""}`}>
     {reverse && <Figure image={screen.image} imageAlt={screen.imageAlt} eager={eager} />}
 
     <div class="copy" data-anim>
-      <p class="kicker">{screen.kicker}</p>
+      {screen.kicker && <p class="kicker">{screen.kicker}</p>}
 
       <h1>
         {lines.map((line, i) => (
