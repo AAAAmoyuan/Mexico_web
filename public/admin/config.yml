@@ -95,12 +95,12 @@ collections:
             summary: "{{fields.title}}"
             hint: "点右下「+」加一屏，鼠标按住左侧手柄可拖动排序。建议 2～5 屏，最后一屏联系方式不用管，它永远在最后。"
             fields:
-              - { label: 小标题, name: kicker, widget: string, hint: "留空则不显示（第一、二屏目前都留空）" }
+              - { label: 小标题, name: kicker, widget: string, required: false, hint: "留空则不显示（第一、二屏目前都留空）" }
               - { label: 大标题, name: title, widget: text, hint: "需要换行的地方按回车" }
               - { label: 副标题, name: subtitle, widget: text }
               - { label: 卖点, name: bullets, widget: text, hint: "一行一条，页面上显示为打勾列表" }
               - { label: 按钮文字, name: cta, widget: string, hint: "例如 Buy Now" }
-              - { label: 按钮链接, name: link, widget: string, hint: "商品页地址，留空则不显示按钮" }
+              - { label: 按钮链接, name: link, widget: string, required: false, hint: "商品页地址，留空则不显示按钮" }
               - { label: 产品图, name: image, widget: image, hint: "建议竖版 3:4；上传后会自动转成 webp 并压到 1200 宽" }
               - { label: 图片说明（alt）, name: imageAlt, widget: string, hint: "给搜索引擎和读屏软件看的一句话" }
               - label: 图文左右
@@ -118,7 +118,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { label: 小标题, name: kicker, widget: string, hint: "默认 Contacto" }
+              - { label: 小标题, name: kicker, widget: string, required: false, hint: "留空则不显示（默认已留空）" }
               - { label: 电话号码, name: phone, widget: string, hint: "例如 +52 55 1234 5678，拨号链接会自动生成" }
               - { label: 营业时间, name: hours, widget: text, hint: "需要换行的地方按回车" }
               - { label: 打电话按钮文字, name: cta, widget: string, hint: "默认 Call Now" }
@@ -131,5 +131,5 @@ collections:
                 media_processing:
                   enabled: false
               - { label: 二维码说明（alt）, name: qrAlt, widget: string }
-              - { label: 二维码下方文字, name: website, widget: string, hint: "留空则不显示" }
+              - { label: 二维码下方文字, name: website, widget: string, required: false, hint: "留空则不显示" }
               - { label: 页脚版权, name: legal, widget: string, hint: "整行都写在这里，例如 Copyright © 2023 YB 版权所有（页面不再自动加年份）" }
