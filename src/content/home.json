@@ -6,7 +6,7 @@
     "jumpLabel": "Contacto"
   },
   "seo": {
-    "title": "YB- Diseñando protección premium con diseño futurista para ti",
+    "title": "YB - Diseñando una vida premium con un toque futurista para ti.",
     "description": "YB: funda transparente para iPhone 18 Pro con MagSafe y protector de cámara, y protector de pantalla de cristal templado.",
     "ogImage": "/uploads/case-product.png"
   },
@@ -14,7 +14,7 @@
     {
       "layout": "imageLeft",
       "imageAlt": "Protector de pantalla YB de cristal templado",
-      "cta": "Buy Now",
+      "cta": "Comprar ahora",
       "bullets": "Dureza 9H antiarañazos\nTratamiento antihuellas y antiamarilleo\nGarantía de 1 año con reemplazo sin complicaciones",
       "kicker": "",
       "subtitle": "Vidrio templado de alta transparencia con dureza 9H y cobertura completa, compatible con iPhone 18 Pro y iPhone 18 Pro Max. Fácil de instalar y sin burbujas, conserva la sensibilidad táctil original y ofrece una experiencia de uso fluida.",
@@ -25,7 +25,7 @@
     {
       "layout": "imageRight",
       "imageAlt": "Fundas YB para iPhone 18 Pro en negro, negro mate y vino, con anillo MagSafe y soporte 360°",
-      "cta": "Buy Now",
+      "cta": "Comprar ahora",
       "bullets": "Anillo MagSafe y soporte ajustable 360°\nElige entre cristal antiamarilleo o textura mate antihuellas\nProtección 360° antiimpacto y botón de cámara preciso",
       "kicker": "",
       "subtitle": "Dos opciones, una misma protección. Elige entre la elegancia transparente con MagSafe o la practicidad del soporte 360°. Diseño moderno y protección antiimpacto para el iPhone 18 Pro y 18 Pro Max.",
@@ -38,11 +38,11 @@
     "qrAlt": "Código QR de contacto de YB",
     "phone": "+52 55 4855 5196",
     "hours": "Atención de lunes a viernes\n9:00 – 18:00",
-    "cta": "Call Now",
+    "cta": "",
     "kicker": "",
     "qrTitle": "Escanea el código",
     "legal": "Copyright © 2023 YB 版权所有",
     "qrImage": "/uploads/contact-qr.png",
-    "website": "www.f-lexin.com"
+    "website": ""
   }
 }

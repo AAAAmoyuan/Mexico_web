@@ -121,7 +121,7 @@ collections:
               - { label: 小标题, name: kicker, widget: string, required: false, hint: "留空则不显示（默认已留空）" }
               - { label: 电话号码, name: phone, widget: string, hint: "例如 +52 55 1234 5678，拨号链接会自动生成" }
               - { label: 营业时间, name: hours, widget: text, hint: "需要换行的地方按回车" }
-              - { label: 打电话按钮文字, name: cta, widget: string, hint: "默认 Call Now" }
+              - { label: 打电话按钮文字, name: cta, widget: string, required: false, hint: "默认 Call Now；留空则不显示按钮" }
               - { label: 二维码标题, name: qrTitle, widget: string }
               - label: 二维码图片
                 name: qrImage

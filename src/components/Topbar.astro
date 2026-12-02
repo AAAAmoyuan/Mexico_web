@@ -8,12 +8,11 @@ const { brand, jumpLabel } = Astro.props;
       <img
         class="brand-logo"
         src="/uploads/logo-yb.png"
-        alt=""
+        alt={brand.name}
         width="240"
         height="240"
         decoding="async"
       />
-      <span class="brand-name">{brand.name}</span>
     </a>
 
     {jumpLabel && (

@@ -42,7 +42,7 @@ const telHref = "tel:" + String(data.phone ?? "").replace(/[^0-9+]/g, "");
         ))}
       </p>
 
-      <a class="btn" href={telHref}>{data.cta}</a>
+      {data.cta && <a class="btn" href={telHref}>{data.cta}</a>}
     </div>
   </div>
 
