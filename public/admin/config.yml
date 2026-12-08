@@ -32,6 +32,15 @@ logo_url: /uploads/case-product.png
 # 界面语言：zh_Hans = 简体中文；想换成西语改成 es
 locale: zh_Hans
 
+# 上传的文件名统一转成 ASCII（小写字母 + 连字符）。
+# 原因：中文文件名在 URL 里会变成 %E4%BA%8C%E7%BB%B4... 这种乱码，
+#       复制链接、分享、第三方工具里都容易出问题。
+# 注意：只影响新上传的文件；仓库里已有的中文文件名已手动改成英文。
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
 # 上传的图片进 public/uploads，构建时会原样复制到 dist/uploads
 media_folder: "public/uploads"
 public_folder: "/uploads"
@@ -51,7 +60,7 @@ collections:
   - name: home
     label: 首页
     label_singular: 首页
-    description: 第一屏到最后屏的全部内容
+    description: 第一屏到最后屏的全部内容。改完点右上角 Publish，约 1～2 分钟自动上线。
     editor:
       # 预览面板加载的是「已部署的线上页面」，不是正在编辑的内容，
       # 开着反而会让人以为没生效。关掉，发布后看线上即可。
@@ -85,7 +94,7 @@ collections:
             fields:
               - { label: 网页标题, name: title, widget: string, hint: "浏览器标签页显示的文字" }
               - { label: 网页描述, name: description, widget: text, hint: "搜索结果里的简介，建议 150 字以内" }
-              - { label: 分享图片, name: ogImage, widget: image, required: false, hint: "发到 WhatsApp / Facebook 时的缩略图" }
+              - { label: 分享图片, name: ogImage, widget: image, required: false, hint: "发到 WhatsApp / Facebook 时的缩略图。文件名请用英文，如 share.jpg" }
 
           # ---------------- 商品屏（可增删排序） ----------------
           - label: 商品展示屏
@@ -101,7 +110,7 @@ collections:
               - { label: 卖点, name: bullets, widget: text, hint: "一行一条，页面上显示为打勾列表" }
               - { label: 按钮文字, name: cta, widget: string, hint: "例如 Buy Now" }
               - { label: 按钮链接, name: link, widget: string, required: false, hint: "商品页地址，留空则不显示按钮" }
-              - { label: 产品图, name: image, widget: image, hint: "建议竖版 3:4；上传后会自动转成 webp 并压到 1200 宽" }
+              - { label: 产品图, name: image, widget: image, hint: "建议竖版 3:4，上传后自动转 webp 并压到 1200 宽。**文件名请用英文**（如 funda-1.jpg）。上传后要等 1～2 分钟构建，这段时间后台预览可能显示破图，属正常现象，不是故障。" }
               - { label: 图片说明（alt）, name: imageAlt, widget: string, hint: "给搜索引擎和读屏软件看的一句话" }
               - label: 图文左右
                 name: layout
@@ -126,7 +135,7 @@ collections:
               - label: 二维码图片
                 name: qrImage
                 widget: image
-                hint: "600×600 PNG，黑白、四周留白"
+                hint: "600×600 PNG 最好，几十 KB；手机拍的照片常有 1 MB 以上，会拖慢页面。**文件名请用英文**（如 qr-contacto.jpg）。上传后要等 1～2 分钟构建，期间预览可能是破图，属正常。"
                 # 二维码不能压缩，压了可能扫不出来
                 media_processing:
                   enabled: false
